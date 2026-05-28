@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Finansowy - Oskar Biurkowski</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Menedżer Budżetu Domowego</h1>
+            <p>Projekt portfolio - Technik Programista</p>
+        </header>
+
+        <div class="main-content">
+            <section class="form-section">
+                <h2>Dodaj Transakcję</h2>
+                <form id="transaction-form">
+                    <input type="text" id="title" placeholder="Nazwa (np. Zakupy)" required>
+                    <input type="number" id="amount" placeholder="Kwota (zł)" required>
+                    <select id="type">
+                        <option value="income">Przychód</option>
+                        <option value="expense">Wydatek</option>
+                    </select>
+                    <button type="submit">Dodaj</button>
+                </form>
+            </section>
+
+            <section class="summary-section">
+                <h2>Bilans: <span id="total-balance">0.00</span> zł</h2>
+                <div class="chart-container">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <section class="history-section">
+            <h2>Historia Transakcji</h2>
+            <ul id="transaction-list"></ul>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
